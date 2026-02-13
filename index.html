@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my Valentine? 💖</title>
+<style>
+/* ---------- RESET ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- BODY ---------- */
+body {
+    background-color: #ffc0cb;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ---------- SCREEN CONTAINERS ---------- */
+.screen {
+    min-height: 100vh; /* full viewport height */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+}
+
+/* ---------- floating hearts ---------- */
+.heart-float {
+    position: absolute;
+    top: -10vh;
+    font-size: 2rem;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(20deg); }
+}
+
+/* ---------- CARD STYLING ---------- */
+.card {
+    background: rgba(255, 240, 245, 0.95);
+    backdrop-filter: blur(6px);
+    border-radius: 40px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 20px 40px rgba(255, 20, 120, 0.3);
+    border: 3px solid #ff99bb;
+    max-width: 90vw;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+h1, h2 {
+    color: #b34167;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 0 #ffe2eb;
+}
+
+h1 { font-size: 2.2rem; }
+h2 { font-size: 2rem; }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+    border: none;
+    border-radius: 60px;
+    padding: 0.8rem 2rem;
+    margin: 0 1rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #b34167, 0 10px 20px rgba(0,0,0,0.1);
+    border: 2px solid #ffe2eb;
+    min-width: 130px;
+    color: white;
+    transition: 0.05s linear;
+}
+
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #b34167; }
+
+.btn-yes { background: #ff4d6d; }
+.btn-no { background: #b34167; box-shadow: 0 8px 0 #6a1e3a; }
+#open-btn { background: #ff80aa; font-size: 2.5rem; padding: 1.5rem 3.5rem; box-shadow: 0 12px 0 #b34167; }
+
+/* ---------- VIDEO ---------- */
+.video-container iframe {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    border-radius: 30px;
+    border: 5px solid white;
+    box-shadow: 0 20px 30px #ff99bb;
+}
+
+.video-caption {
+    margin-top: 1.5rem;
+    font-size: 2rem;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+/* ---------- RUNAWAY NO BUTTON ---------- */
+#btn-no-valentine { transition: transform 0.1s ease; display: inline-block; }
+
+/* ---------- HIDDEN CLASS ---------- */
+.hidden { display: none !important; }
+
+/* ---------- MEDIA ---------- */
+@media (max-width: 500px) {
+    .card { padding: 2rem 1rem; }
+    h1 { font-size: 1.8rem; }
+    .btn { font-size: 1.4rem; min-width: 100px; margin: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- floating hearts will be injected -->
+
+<!-- SCREEN 1 : Name question -->
+<div id="initial-container" class="screen card">
+    <h1>Hi there beautiful! Is your name <span style="color:#ff1a4f;">❤️ Irene ❤️</span>?</h1>
+    <div>
+        <button class="btn btn-yes" id="btn-yes-initial">Yes 💖</button>
+        <button class="btn btn-no" id="btn-no-initial">Nopee 😢</button>
+    </div>
+</div>
+
+<!-- SCREEN 2 : Open card -->
+<div id="open-container" class="screen card hidden">
+    <button class="btn" id="open-btn">Open 💌</button>
+</div>
+
+<!-- SCREEN 3 : Valentine question -->
+<div id="valentine-container" class="screen card hidden">
+    <h2>Will you please please pleaseeeeeeee be my Valentine?</h2>
+    <div class="button-pair">
+        <button class="btn btn-yes" id="btn-yes-valentine">Yes 💕</button>
+        <button class="btn btn-no" id="btn-no-valentine">Nooooo</button>
+    </div>
+</div>
+
+<!-- SCREEN 4 : Video -->
+<div id="video-container" class="screen video-container hidden">
+    <iframe src="https://www.youtube.com/embed/Syx6opLgmOo" frameborder="0" allowfullscreen></iframe>
+    <div class="video-caption">Thank you for saying yes my love! ❤️</div>
+</div>
+
+<script>
+(function() {
+    // --- floating hearts ---
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-float');
+        const hearts = ['❤️','🧡','💛','💚','💙','💜','🩷','💖','💗','💘'];
+        heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+        heart.style.left = Math.random()*100+'%';
+        heart.style.animationDuration = (Math.random()*3+2.5)+'s';
+        heart.style.fontSize = (Math.random()*30+20)+'px';
+        heart.style.opacity = Math.random()*0.6+0.4;
+        heart.style.transform = `rotate(${Math.random()*30-15}deg)`;
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(), parseFloat(heart.style.animationDuration)*1000);
+    }
+    setInterval(createHeart,250);
+
+    // --- DOM elements ---
+    const initialContainer = document.getElementById('initial-container');
+    const openContainer = document.getElementById('open-container');
+    const valentineContainer = document.getElementById('valentine-container');
+    const videoContainer = document.getElementById('video-container');
+
+    const btnYesInitial = document.getElementById('btn-yes-initial');
+    const btnNoInitial = document.getElementById('btn-no-initial');
+    const btnOpen = document.getElementById('open-btn');
+    const btnYesValentine = document.getElementById('btn-yes-valentine');
+    const btnNoValentine = document.getElementById('btn-no-valentine');
+
+    // --- initial NO refresh ---
+    btnNoInitial.addEventListener('click', ()=>location.reload());
+
+    // --- initial YES shows open ---
+    btnYesInitial.addEventListener('click', ()=>{
+        initialContainer.classList.add('hidden');
+        openContainer.classList.remove('hidden');
+    });
+
+    // --- open button shows valentine ---
+    btnOpen.addEventListener('click', ()=>{
+        openContainer.classList.add('hidden');
+        valentineContainer.classList.remove('hidden');
+    });
+
+    // --- YES valentine shows video ---
+    btnYesValentine.addEventListener('click', ()=>{
+        valentineContainer.classList.add('hidden');
+        videoContainer.classList.remove('hidden');
+    });
+
+    // ---------- RUNAWAY NO BUTTON ----------
+    let originalPos=null, initialized=false;
+    function moveNoButton() {
+        if(!valentineContainer) return;
+        if(!initialized){
+            const containerRect=valentineContainer.getBoundingClientRect();
+            const btnRect=btnNoValentine.getBoundingClientRect();
+            originalPos={left:btnRect.left-containerRect.left, top:btnRect.top-containerRect.top, width:btnRect.width, height:btnRect.height};
+            initialized=true;
+        }
+        const containerRect=valentineContainer.getBoundingClientRect();
+        const maxLeft=containerRect.width-originalPos.width;
+        const maxTop=containerRect.height-originalPos.height;
+        const deltaX=Math.random()*maxLeft-originalPos.left;
+        const deltaY=Math.random()*maxTop-originalPos.top;
+        btnNoValentine.style.transform=`translate(${deltaX}px,${deltaY}px)`;
+    }
+    btnNoValentine.addEventListener('mouseenter', moveNoButton);
+    btnNoValentine.addEventListener('click', e=>{e.preventDefault(); e.stopPropagation(); moveNoButton(); return false;});
+    window.addEventListener('resize', ()=>{initialized=false; btnNoValentine.style.transform='none';});
+})();
+</script>
+</body>
+</html>
